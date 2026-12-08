@@ -11,9 +11,6 @@ UI.
 - **Shared:** pricing, status model, zod schemas, error codes and DTO types in `packages/shared`,
   used by the API, the worker and the UI.
 
-More detail: [architecture](docs/architecture.md), [technical decisions](docs/decisions.md),
-[requirements and acceptance criteria](docs/requirements.md),
-[AI-assisted development](docs/ai-usage.md).
 
 ## Prerequisites (macOS)
 
@@ -294,7 +291,4 @@ What I would add before running this in production (component by component in
   configuration from a secret store.
 - **Scale:** several API instances behind a load balancer (the API keeps no state), worker pools
   per queue, a connection pooler; the web build served from a CDN.
-
-## AI-assisted development
-
-See [docs/ai-usage.md](docs/ai-usage.md).
+  
