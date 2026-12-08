@@ -294,7 +294,4 @@ What I would add before running this in production (component by component in
   configuration from a secret store.
 - **Scale:** several API instances behind a load balancer (the API keeps no state), worker pools
   per queue, a connection pooler; the web build served from a CDN.
-
-## AI-assisted development
-
-See [docs/ai-usage.md](docs/ai-usage.md).
+  
