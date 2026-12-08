@@ -1,0 +1,65 @@
+[
+  {
+    "id": "prod-oak-desk",
+    "name": "Oak desk",
+    "shortDescription": "Solid oak writing desk, 120 x 60 cm.",
+    "inStock": 25,
+    "allowSellingWhenOutOfStock": false,
+    "category": "furniture",
+    "priceList": { "gbpMinor": 12995, "eurMinor": 14995 }
+  },
+  {
+    "id": "prod-office-chair",
+    "name": "Ergonomic office chair",
+    "shortDescription": "Adjustable chair with lumbar support. Only a few left.",
+    "inStock": 2,
+    "allowSellingWhenOutOfStock": false,
+    "category": "furniture",
+    "priceList": { "gbpMinor": 8999, "eurMinor": 10499 }
+  },
+  {
+    "id": "prod-usb-c-hub",
+    "name": "USB-C hub",
+    "shortDescription": "7-in-1 hub with HDMI, USB-A and SD card reader.",
+    "inStock": 100,
+    "allowSellingWhenOutOfStock": false,
+    "category": "electronics",
+    "priceList": { "gbpMinor": 2499, "eurMinor": 2899 }
+  },
+  {
+    "id": "prod-4k-monitor",
+    "name": "27-inch 4K monitor",
+    "shortDescription": "Made to order: can be ordered while out of stock.",
+    "inStock": 0,
+    "allowSellingWhenOutOfStock": true,
+    "category": "electronics",
+    "priceList": { "gbpMinor": 18999, "eurMinor": 21999 }
+  },
+  {
+    "id": "prod-gift-wrap",
+    "name": "Gift wrap",
+    "shortDescription": "Recycled paper gift wrapping for one item.",
+    "inStock": 500,
+    "allowSellingWhenOutOfStock": false,
+    "category": null,
+    "priceList": { "gbpMinor": 850, "eurMinor": 950 }
+  },
+  {
+    "id": "prod-uk-plug-adapter",
+    "name": "UK plug adapter",
+    "shortDescription": "Type G travel adapter.",
+    "inStock": 40,
+    "allowSellingWhenOutOfStock": false,
+    "category": "electronics",
+    "priceList": { "gbpMinor": 1299, "eurMinor": 1499 }
+  },
+  {
+    "id": "prod-linen-throw",
+    "name": "Irish linen throw",
+    "shortDescription": "Woven linen throw, 130 x 170 cm.",
+    "inStock": 15,
+    "allowSellingWhenOutOfStock": false,
+    "category": null,
+    "priceList": { "gbpMinor": 3899, "eurMinor": 4500 }
+  }
+]

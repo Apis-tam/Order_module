@@ -1,0 +1,11 @@
+# Owned by the user or the business-analyst: never reformat.
+CLAUDE.md
+.claude/
+docs/requirements.md
+docs/assumptions-summary.md
+
+node_modules/
+dist/
+coverage/
+.metrics/
+package-lock.json

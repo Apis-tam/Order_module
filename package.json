@@ -1,0 +1,47 @@
+{
+  "name": "fena-orders",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names api,worker,web --prefix-colors blue,magenta,green \"npm:dev:api\" \"npm:dev:worker\" \"npm:dev:web\"",
+    "dev:api": "tsx watch --env-file-if-exists=.env apps/api/src/server.ts",
+    "start:api": "tsx --env-file-if-exists=.env apps/api/src/server.ts",
+    "dev:worker": "tsx watch --env-file-if-exists=.env apps/worker/src/main.ts",
+    "start:worker": "tsx --env-file-if-exists=.env apps/worker/src/main.ts",
+    "dev:web": "npm run dev --workspace @fena/web",
+    "build:web": "npm run build --workspace @fena/web",
+    "db:migrate": "tsx --env-file-if-exists=.env packages/db/src/cli/migrate.ts",
+    "db:seed": "tsx --env-file-if-exists=.env packages/db/src/cli/seed.ts",
+    "notifications:resend": "tsx --env-file-if-exists=.env apps/worker/src/cli/resend-notifications.ts",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "tsc -p tsconfig.json && tsc -p apps/web/tsconfig.json",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:web": "vitest run --project web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.7",
+    "@types/supertest": "^7.2.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.10.2",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

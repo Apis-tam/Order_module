@@ -1,0 +1,486 @@
+/* Mobile first: one column from 360 px; two columns where there is room. No UI kit (PDF §3). */
+:root {
+  --text: #1f2933;
+  --muted: #5f6b7a;
+  --border: #d5dbe3;
+  --surface: #ffffff;
+  --background: #f4f6f8;
+  --primary: #1d4ed8;
+  --primary-text: #ffffff;
+  --error: #b42318;
+  --error-surface: #fef3f2;
+  --success-surface: #ecfdf3;
+  --success: #067647;
+  --warning-surface: #fffaeb;
+  --radius: 8px;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--background);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 1rem 0 0.75rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: var(--primary);
+}
+
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Header */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+nav a {
+  padding: 0.5rem 0;
+  text-decoration: none;
+}
+
+nav a.active {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Cards, forms, buttons */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  font: inherit;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 28rem;
+}
+
+input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.field-error {
+  color: var(--error);
+  margin: 0.25rem 0 0;
+}
+
+.button {
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.button-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-text);
+}
+
+.button-link {
+  border: none;
+  background: none;
+  color: var(--primary);
+  text-decoration: underline;
+  padding: 0.5rem;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.notice {
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+}
+
+.notice p {
+  margin: 0 0 0.5rem;
+}
+
+.notice-error {
+  background: var(--error-surface);
+  color: var(--error);
+}
+
+.notice-success {
+  background: var(--success-surface);
+  color: var(--success);
+}
+
+.notice-warning {
+  background: var(--warning-surface);
+}
+
+.inline-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Catalogue */
+.product-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+
+.product {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.product p {
+  margin: 0;
+}
+
+.product .button {
+  margin-top: auto;
+}
+
+.product-name {
+  margin: 0;
+}
+
+.tag {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.stock {
+  font-weight: 600;
+  color: var(--success);
+}
+
+.stock-out {
+  color: var(--error);
+}
+
+.cart-lines {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.cart-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-line-name {
+  flex: 1 1 10rem;
+  overflow-wrap: anywhere;
+}
+
+.cart-line-quantity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cart-line-quantity input {
+  width: 6rem;
+}
+
+.cart-line-error {
+  flex-basis: 100%;
+}
+
+/* Tables: rows become stacked label/value blocks on small screens, so the page never scrolls
+   sideways (AC-14-7). */
+.responsive-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.responsive-table th,
+.responsive-table td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.responsive-table .num {
+  text-align: right;
+}
+
+@media (max-width: 47.99rem) {
+  .responsive-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .responsive-table tr {
+    display: block;
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem 0;
+  }
+
+  .responsive-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border: none;
+    padding: 0.25rem 0;
+  }
+
+  .responsive-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .responsive-table .num {
+    text-align: right;
+  }
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  margin: 1rem 0 0;
+  max-width: 28rem;
+  margin-left: auto;
+}
+
+.totals dd {
+  margin: 0;
+  text-align: right;
+}
+
+.grand-total {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Order details */
+.order-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.status-list {
+  margin: 0;
+}
+
+.status-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 0.25rem 0;
+}
+
+.status-row dt {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.status-row dd {
+  margin: 0;
+}
+
+.countdown {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.attempts {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .container {
+    padding: 0 1.5rem 2rem;
+  }
+
+  .status-row {
+    grid-template-columns: 12rem 1fr;
+  }
+
+  .inline-form {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .inline-form .field {
+    flex: 1;
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 60rem) {
+  .catalogue-layout {
+    display: grid;
+    grid-template-columns: 1fr 22rem;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .cart-panel {
+    position: sticky;
+    top: 1rem;
+    margin-top: 1rem;
+  }
+}
+
+/* Currency switcher (header) and other selects */
+select {
+  font: inherit;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  width: 100%;
+  max-width: 28rem;
+}
+
+.header-select {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header-select select {
+  width: auto;
+}
+
+/* A product that cannot be ordered (out of stock, or no price in the chosen currency). */
+.product-unavailable {
+  opacity: 0.55;
+  background: var(--background);
+}
+
+.product .price {
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+
+.payment-failures {
+  display: block;
+  font-size: 0.875rem;
+}
+
+/* Cart total (Catalogue and Checkout) */
+.cart-total .totals {
+  margin: 0 0 0.75rem;
+  max-width: none;
+}
+
+.cart-total-note {
+  font-size: 0.875rem;
+  margin: 0 0 0.75rem;
+}

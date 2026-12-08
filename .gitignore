@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.env
+.metrics/
+*.log
+.DS_Store
+docs
+CLAUDE.md
