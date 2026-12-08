@@ -11,9 +11,6 @@ UI.
 - **Shared:** pricing, status model, zod schemas, error codes and DTO types in `packages/shared`,
   used by the API, the worker and the UI.
 
-More detail: [architecture](docs/architecture.md), [technical decisions](docs/decisions.md),
-[requirements and acceptance criteria](docs/requirements.md),
-[AI-assisted development](docs/ai-usage.md).
 
 ## Prerequisites (macOS)
 
